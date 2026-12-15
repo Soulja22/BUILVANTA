@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-const form='https://tally.so/r/rDDdZR';
+const form='join.html';
 const homeIntroSection=readFileSync(new URL('./home-intro-section.html',import.meta.url),'utf8');
 const homeAudienceSection=readFileSync(new URL('./home-audience-section.html',import.meta.url),'utf8');
 const homeAudienceFilmSection=readFileSync(new URL('./home-audience-video-section.html',import.meta.url),'utf8').replaceAll('__COMMUNITY_FORM_URL__',form);
@@ -92,7 +92,7 @@ const missionBody=`
   <p>At BUILVANTA, we believe every young person has the potential to become more than their present circumstances suggest. We want to create an environment where young people develop themselves, discover their abilities, create value, work with others and become active contributors to a better society.</p>
   <p class="mission-closing__brand">BUILVANTA — THE GENERATION THAT BUILDS.</p>
   <p class="mission-closing__motto">Build Yourself. Build Value. Build Others.</p>
-  <a class="mission-cta" href="${form}" target="_blank" rel="noopener noreferrer">Join the BUILVANTA community <span aria-hidden="true">↗</span></a>
+  <a class="mission-cta" href="${form}">Join the BUILVANTA community <span aria-hidden="true">↗</span></a>
 </section>
 `;
 const visionBody=`
@@ -196,7 +196,7 @@ const visionBody=`
     <p class="vision-closing__statement">The future is not something we wait for. It is something we build.</p>
     <p class="vision-closing__brand">BUILVANTA — THE GENERATION THAT BUILDS.</p>
     <p class="vision-closing__philosophy">Build Yourself. Build Value. Build Others.</p>
-    <a class="vision-join" href="${form}" target="_blank" rel="noopener noreferrer">Join the BUILVANTA community <span aria-hidden="true">↗</span></a>
+    <a class="vision-join" href="${form}">Join the BUILVANTA community <span aria-hidden="true">↗</span></a>
   </div>
 </section>`;
 const whatWeBuildBody=`
@@ -232,7 +232,7 @@ const whatWeBuildBody=`
   <p class="build-closing__label">OUR SHARED RESPONSIBILITY</p>
   <h2 id="build-closing-heading">Growth is a responsibility.</h2>
   <p class="build-closing__support">Build yourself. Create value. Help others rise.</p>
-  <a class="article-join" href="${form}" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a>
+  <a class="article-join" href="${form}">Join the community <span aria-hidden="true">↗</span></a>
 </section>
 `;
 const whoWeAreBody=`
@@ -326,7 +326,7 @@ const philosophyBody=`
 <section class="philosophy-closing" aria-label="Join the BUILVANTA community">
   <p class="philosophy-overline">Put the philosophy into practice</p>
   <p class="philosophy-closing__line">Build yourself. Create value. Help others rise.</p>
-  <a class="article-join" href="${form}" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a>
+  <a class="article-join" href="${form}">Join the community <span aria-hidden="true">↗</span></a>
 </section>
 `;
 const pages=[
@@ -349,8 +349,8 @@ for(const [id,label,icon,title,body] of pages){
   if((home&&!homeOnly)||(missionOnly&&id!=='mission')||(whatWeBuildOnly&&id!=='what-we-build')||(whoWeAreOnly&&id!=='who-we-are')||(philosophyOnly&&id!=='philosophy')||(homeOnly&&!home)) continue; // Keep the homepage and unrelated pages untouched unless explicitly targeted.
   const bodyClass=id==='think-lab'?'content-page think-lab-page':id==='vision'?'content-page vision-page':id==='mission'?'content-page mission-page':id==='what-we-build'?'content-page what-build-page':id==='who-we-are'?'content-page who-we-are-page':id==='philosophy'?'content-page philosophy-page':'content-page';
   const description=id==='think-lab'?'Explore language, world affairs, weather, science, nature, technology, mathematics, art and more through thoughtful, explained quizzes.':id==='vision'?'BUILVANTA envisions a principled, innovative generation building a better future through mindset, collaboration, leadership, and service.':id==='mission'?'BUILVANTA develops young people to create value and help build a better future, beginning in Ekiti State with a global ambition.':id==='what-we-build'?'BUILVANTA develops people through personal growth, independent thinking, practical skills, collaboration and service.':id==='who-we-are'?'Meet BUILVANTA, the youth-development community, and Afolabi Sunday, the Vision Lead helping drive its purpose.':id==='philosophy'?'BUILVANTA’s philosophy: build yourself, create value, and help others grow through integrity, learning and contribution.':'BUILVANTA empowers young people to think independently, develop useful skills, create value, and build a better future.';
-  const articleJoin=(id==='think-lab'||id==='vision'||id==='mission'||id==='what-we-build'||id==='philosophy')?'':`<a class="article-join" href="${form}" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a>`;
-  const mainContent=home?`${homeIntroSection}<div class="welcome-panel"><div class="welcome"><img class="welcome-logo" src="assets/brand/builvanta-mark.png" alt="BUILVANTA" width="72" height="72"><p class="eyebrow">BUILD YOURSELF. BUILD VALUE. BUILD OTHERS.</p><h2 class="home-hero-heading-visually-hidden">${title}</h2><div class="welcome-video-frame" aria-hidden="true"><video class="welcome-video" autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/videos/builvanta-home-hero.mp4" type="video/mp4"></video></div><p class="intro">A generation of builders. A place for you.</p><a class="join-button" href="${form}" target="_blank" rel="noopener noreferrer"><span>CLICK HERE TO JOIN<br class="mobile-break"> BUILVANTA COMMUNITY</span><span class="button-arrow" aria-hidden="true">↗</span></a><p class="support">Your journey to becoming a builder starts here.</p></div></div>${homeAudienceSection}${homeAudienceFilmSection}`:id==='think-lab'?`<article class="think-lab-page-content">${thinkLabPage}</article>`:id==='mission'?`<article><div class="article-copy">${body}</div></article>`:id==='who-we-are'?`<article><p class="eyebrow">${label}</p><h1>${title}</h1><div class="article-copy">${body}</div>${articleJoin}</article>`:`<article><p class="eyebrow">${label}</p><h1>${title}</h1><div class="article-copy">${body}</div>${articleJoin}</article>`;
+  const articleJoin=(id==='think-lab'||id==='vision'||id==='mission'||id==='what-we-build'||id==='philosophy')?'':`<a class="article-join" href="${form}">Join the community <span aria-hidden="true">↗</span></a>`;
+  const mainContent=home?`${homeIntroSection}<div class="welcome-panel"><div class="welcome"><img class="welcome-logo" src="assets/brand/builvanta-mark.png" alt="BUILVANTA" width="72" height="72"><p class="eyebrow">BUILD YOURSELF. BUILD VALUE. BUILD OTHERS.</p><h2 class="home-hero-heading-visually-hidden">${title}</h2><div class="welcome-video-frame" aria-hidden="true"><video class="welcome-video" autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/videos/builvanta-home-hero.mp4" type="video/mp4"></video></div><p class="intro">A generation of builders. A place for you.</p><a class="join-button" href="${form}"><span>CLICK HERE TO JOIN<br class="mobile-break"> BUILVANTA COMMUNITY</span><span class="button-arrow" aria-hidden="true">↗</span></a><p class="support">Your journey to becoming a builder starts here.</p></div></div>${homeAudienceSection}${homeAudienceFilmSection}`:id==='think-lab'?`<article class="think-lab-page-content">${thinkLabPage}</article>`:id==='mission'?`<article><div class="article-copy">${body}</div></article>`:id==='who-we-are'?`<article><p class="eyebrow">${label}</p><h1>${title}</h1><div class="article-copy">${body}</div>${articleJoin}</article>`:`<article><p class="eyebrow">${label}</p><h1>${title}</h1><div class="article-copy">${body}</div>${articleJoin}</article>`;
   writeFileSync(new URL(id+'.html',import.meta.url),`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#24142f"><meta name="description" content="${description}"><title>BUILVANTA | ${home?'The Generation That Builds':label}</title><link rel="icon" href="assets/brand/builvanta-mark.png" type="image/png" sizes="512x512"><link rel="stylesheet" href="styles.css">${home?'<link rel="stylesheet" href="home.css">':id==='think-lab'?'<link rel="stylesheet" href="think-lab.css">':id==='mission'?'<link rel="stylesheet" href="mission.css">':id==='what-we-build'?'<link rel="stylesheet" href="what-we-build.css">':id==='who-we-are'?'<link rel="stylesheet" href="who-we-are.css">':id==='philosophy'?'<link rel="stylesheet" href="philosophy.css">':''}<script src="script.js" defer></script>${home?'<script src="home-intro.js" defer></script><script src="home-audience.js" defer></script><script src="home-story.js" defer></script><script src="home-audience-video.js" defer></script>':id==='think-lab'?'<script src="think-lab-data.js" defer></script><script src="think-lab.js" defer></script>':''}</head><body class="${home?'home-page':bodyClass}"><a class="skip" href="#main">Skip to content</a><button class="backdrop" tabindex="-1" aria-label="Close navigation" hidden></button>
 <aside class="sidebar" id="sidebar"><div class="sidebar-brand"><a href="index.html" class="brand" aria-label="BUILVANTA home"><img class="brand-image" src="assets/brand/builvanta-mark.png" alt="" width="40" height="40"></a><button class="close-menu icon-button" aria-label="Close navigation">×</button></div><nav aria-label="Main navigation">${pages.map(([pid,plabel,picon])=>`<a href="${pid}.html" ${pid===id?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${picon}</span>${plabel}</a>`).join('')}</nav><div class="sidebar-bottom"><span class="little-mark" aria-hidden="true"><img src="assets/brand/builvanta-mark.png" alt="" width="29" height="29"></span><div><strong>The generation that builds.</strong><p>Build Yourself. Build Value. Build Others.</p></div></div></aside>

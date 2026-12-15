@@ -1,0 +1,11 @@
+# Environment files may contain private credentials.
+.env*
+!.env.example
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel local project metadata
+.vercel
