@@ -2,7 +2,6 @@
   const form = document.querySelector('#interest-form');
   if (!form) return;
 
-  const whatsappInvite = 'https://chat.whatsapp.com/Bmo7FS2KYAz9pWbSEB3Sj0?s=cl&p=a&iam=2';
   const status = document.querySelector('#form-status');
   const otherDetail = document.querySelector('#other-detail');
   const otherInput = document.querySelector('#other-interest');
@@ -71,9 +70,7 @@
         throw new Error('Submission failed');
       }
 
-      status.classList.add('form-status--success');
-      status.textContent = 'Thanks — your interest has been received. Opening the BUILVANTA WhatsApp community…';
-      window.setTimeout(() => window.location.assign(whatsappInvite), 900);
+      window.location.assign('/thank-you.html');
     } catch {
       status.classList.add('form-status--error');
       status.textContent = 'We couldn’t send your details right now. Please try again in a moment.';
