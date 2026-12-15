@@ -92,6 +92,8 @@ button,input{font:inherit}
 .form-submit__preview{display:flex;align-items:flex-start;gap:7px;margin:11px 0 0;color:#7c7987;font-size:10px;line-height:1.5}
 .form-submit__preview span{color:#8139cb}
 .form-status{margin:13px 0 0;padding:12px 13px;border:1px solid #e8d4f5;border-radius:10px;background:#fbf7ff;color:#573471;font-size:11px;line-height:1.6}
+.form-status--success{border-color:#bfe5d3;background:#f2fbf6;color:#1c6845}
+.form-status--error{border-color:#f0c4cf;background:#fff6f8;color:#9d2342}
 .form-status[hidden]{display:none}
 @keyframes globe-breathe{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
 @keyframes globe-brand-orbit{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
